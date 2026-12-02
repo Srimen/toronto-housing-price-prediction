@@ -1,0 +1,41 @@
+IMCS 3010U - Toronto Housing Price Prediction
+Simple vs. Multiple Linear Regression
+============================================================
+Property types: Condo Apt, Condo Townhouse, Detached, Semi-Detached
+Listings used: 10,272 of 10,775
+Train/test split: 70% / 30% (random_state=42)
+Training rows: 7,190   Testing rows: 3,082
+
+MODEL PERFORMANCE (test set)
+------------------------------------------------------------
+Baseline     MAE $   330,044   RMSE $   559,240   R² -0.0016   Adj. R² (train)     nan
+Simple LR    MAE $   275,763   RMSE $   475,131   R²  0.2770   Adj. R² (train)  0.3051
+Multiple LR  MAE $   207,567   RMSE $   342,593   R²  0.6241   Adj. R² (train)  0.6293
+
+SIMPLE LINEAR REGRESSION
+------------------------------------------------------------
+Predicted price = $204,771.23 + $226,825.15 x Bedrooms
+
+MULTIPLE LINEAR REGRESSION
+------------------------------------------------------------
+Reference property type: Condo Apt
+Intercept: $225,669.12
+  bedrooms                   -80,825.06
+  bathrooms                 +106,921.05
+  sqft_avg                      +508.95
+  parking                    -48,813.60
+  type_Condo Townhouse      -160,775.74
+  type_Detached             +251,126.16
+  type_Semi-Detached        +117,465.54
+
+ERROR BY PRICE RANGE (Multiple LR)
+------------------------------------------------------------
+Under $500K  homes   875   MAE $     172,085   mean residual $    -152,357
+$500K-1M     homes 1,711   MAE $     134,608   mean residual $     +10,953
+$1M-2M       homes   371   MAE $     368,468   mean residual $    +129,486
+$2M-3M       homes    87   MAE $     658,695   mean residual $    +615,727
+Over $3M     homes    38   MAE $   1,705,874   mean residual $  +1,705,874
+
+IDENTICAL LISTINGS (largest group with the same five inputs)
+------------------------------------------------------------
+740 listings: min $285,000, 10th pct $425,000, median $535,000, 90th pct $675,550, max $905,000

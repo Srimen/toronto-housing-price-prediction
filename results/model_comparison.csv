@@ -1,0 +1,4 @@
+model,predictors_after_encoding,test_MAE,test_RMSE,test_R2,train_R2,adjusted_R2_train,median_abs_error,median_pct_error,pct_within_10pct,pct_within_20pct,highest_prediction
+Baseline,0,330043.7281,559240.3756,-0.0016,0.0,,226612.2758,37.4063,13.6275,27.6119,751612.2758
+Simple LR,1,275762.8081,475130.7334,0.277,0.3052,0.3051,170671.526,25.5868,21.9338,40.8177,2926673.0183
+Multiple LR,7,207566.669,342592.7689,0.6241,0.6297,0.6293,129491.6427,19.7472,27.2226,50.6165,2967368.7488

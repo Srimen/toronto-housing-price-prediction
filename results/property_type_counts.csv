@@ -1,0 +1,18 @@
+type,listings,kept
+Condo Apt,7605,True
+Detached,1227,True
+Condo Townhouse,1071,True
+Semi-Detached,369,True
+Att/Row/Twnhouse,224,False
+Comm Element Condo,181,False
+Co-Ownership Apt,26,False
+Co-Op Apt,24,False
+Duplex,16,False
+Link,13,False
+Triplex,6,False
+Det Condo,4,False
+Multiplex,4,False
+Store W/Apt/Offc,2,False
+Fourplex,1,False
+Leasehold Condo,1,False
+Cottage,1,False
