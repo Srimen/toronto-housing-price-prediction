@@ -2,6 +2,43 @@
 
 **Live demo:** [https://toronto-housing-price-prediction-ehkzkhfd87jsd9v7tznxtk.streamlit.app/](https://toronto-housing-price-prediction-ehkzkhfd87jsd9v7tznxtk.streamlit.app/)
 
+Predicting Toronto home prices with Simple and Multiple Linear 
+Regression on 10,272 listings, plus a log-price variant and an 
+interactive Streamlit app.
+
+**Tech:** Python, Pandas, NumPy, Scikit-learn, Matplotlib, OpenPyXL, Streamlit
+
+## Key Results
+
+Test-set results (30% held out):
+
+| Model | MAE | RMSE | R² |
+|---|---|---|---|
+| Mean-price baseline | $330,044 | $559,240 | -0.0016 |
+| Simple Linear Regression | $275,763 | $475,131 | 0.277 |
+| Multiple Linear Regression | $207,567 | $342,593 | 0.624 |
+| Multiple Linear Regression (log price) | $199,281 | $355,431 | 0.60 |
+
+![Model Comparison](results/fig4_model_comparison.png)
+
+![Multiple Linear Regression](results/fig3_mlr_actual_vs_predicted.png)
+
+![Error Analysis](results/fig5_error_by_price_range.png)
+
+## How to Run
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python toronto_housing_regression.py   # analysis, tables, figures
+streamlit run app.py                   # interactive app
+```
+
+The dataset (`Toronto_Housing_Data_Clean_Final.xlsx`) is not 
+included. Place your authorized copy in the project root before 
+running the analysis. The app runs without it, using `app_data.json`.
+
 ## Project Overview
 
 This project compares Simple Linear Regression (SLR) and 
@@ -77,16 +114,7 @@ prices are right-skewed.
 - Median percentage error
 - Share of predictions within 20% of the actual price
 
-## Results
-
-Test-set results (30% held out):
-
-| Model | MAE | RMSE | R² |
-|---|---|---|---|
-| Mean-price baseline | $330,044 | $559,240 | -0.0016 |
-| Simple Linear Regression | $275,763 | $475,131 | 0.277 |
-| Multiple Linear Regression | $207,567 | $342,593 | 0.624 |
-| Multiple Linear Regression (log price) | $199,281 | $355,431 | 0.60 |
+## Model Comparison Details
 
 Comparison of the two multiple regression models:
 
@@ -101,56 +129,7 @@ within-20% measures, but it has higher error for homes between
 $1M and $3M and slightly worse RMSE and R². For homes over $3M, 
 the log-price model's MAE is about 8% lower ($1.71M to $1.58M).
 
-## Technologies Used
-
-- Python
-- NumPy
-- Pandas
-- Matplotlib
-- Scikit-learn
-- OpenPyXL
-- Streamlit
-
-## Installation and Setup
-
-Create a Python virtual environment:
-
-```bash
-python3 -m venv .venv
-```
-
-Activate the virtual environment on macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-Install the required dependencies:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-## Dataset Setup
-
-Obtain the authorized copy of 
-Toronto_Housing_Data_Clean_Final.xlsx and place it 
-in the root directory alongside the Python script. 
-The dataset is not included in this repository.
-
-## Running the Project
-
-Run the main analysis (SLR, MLR, baseline, figures and tables):
-
-```bash
-python toronto_housing_regression.py
-```
-
-All graphs, model results, regression coefficients, and 
-statistical analysis tables are automatically saved 
-in the results/ directory.
-
-Compare the log-price model with the original multiple regression:
+Run the comparison yourself:
 
 ```bash
 python log_price_model.py
@@ -172,12 +151,6 @@ the dataset. To regenerate that file after changing the model
 python build_app_data.py
 ```
 
-Run the app locally:
-
-```bash
-streamlit run app.py
-```
-
 ## Project Files
 
 - `toronto_housing_regression.py`: main analysis and figures
@@ -187,7 +160,7 @@ streamlit run app.py
 - `app_data.json`: model data used by the app
 - `results/`: tables and figures
 
-## Visualizations
+## More Visualizations
 
 ### Housing Price Distribution
 
@@ -196,18 +169,6 @@ streamlit run app.py
 ### Simple Linear Regression
 
 ![Simple Linear Regression](results/fig2_slr_fit.png)
-
-### Multiple Linear Regression
-
-![Multiple Linear Regression](results/fig3_mlr_actual_vs_predicted.png)
-
-### Model Performance Comparison
-
-![Model Comparison](results/fig4_model_comparison.png)
-
-### Error Analysis by Price Range
-
-![Error Analysis](results/fig5_error_by_price_range.png)
 
 ### Identical Property Characteristics
 
