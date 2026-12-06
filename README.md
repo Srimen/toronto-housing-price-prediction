@@ -144,11 +144,3 @@ conditions that are not fully represented in the model.
 
 The model is intended for academic analysis and general price 
 estimation rather than professional property appraisals.
-
-## Academic Information
-
-University: Ontario Tech University
-
-Course: IMCS 3010U - Integrated Application Project I
-
-Semester: Fall 2026
