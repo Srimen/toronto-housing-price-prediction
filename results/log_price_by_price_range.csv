@@ -1,0 +1,11 @@
+price_range,model,homes,MAE,mean_residual
+Under $500K,Multiple LR,875,172085.0,-152357.0
+$500K-1M,Multiple LR,1711,134608.0,10953.0
+$1M-2M,Multiple LR,371,368468.0,129486.0
+$2M-3M,Multiple LR,87,658695.0,615727.0
+Over $3M,Multiple LR,38,1705874.0,1705874.0
+Under $500K,Multiple LR (log price),875,140189.0,-139492.0
+$500K-1M,Multiple LR (log price),1711,113891.0,45847.0
+$1M-2M,Multiple LR (log price),371,450092.0,258730.0
+$2M-3M,Multiple LR (log price),87,801233.0,682058.0
+Over $3M,Multiple LR (log price),38,1577882.0,1551816.0
