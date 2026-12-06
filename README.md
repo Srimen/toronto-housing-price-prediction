@@ -6,9 +6,6 @@ This project compares Simple Linear Regression (SLR) and
 Multiple Linear Regression (MLR) to predict final residential 
 property prices in Toronto.
 
-Developed for IMCS 3010U - Integrated Application Project I 
-at Ontario Tech University.
-
 ## Project Objectives
 
 - Investigate the relationship between housing characteristics 
