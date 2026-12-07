@@ -1,4 +1,5 @@
 """
+IMCS 3010U - Integrated Application Project I
 Toronto Housing Price Prediction: Simple vs. Multiple Linear Regression
 
 What this script does
@@ -521,6 +522,7 @@ def main():
 
     # ---- Written summary ----
     lines = [
+        "IMCS 3010U - Toronto Housing Price Prediction",
         "Simple vs. Multiple Linear Regression",
         "=" * 60,
         f"Property types: {', '.join(KEEP_TYPES)}",

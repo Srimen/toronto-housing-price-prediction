@@ -1,50 +1,13 @@
 # Toronto Housing Price Prediction
 
-**Live demo:** [https://toronto-housing-price-prediction-ehkzkhfd87jsd9v7tznxtk.streamlit.app/](https://toronto-housing-price-prediction-ehkzkhfd87jsd9v7tznxtk.streamlit.app/)
-
-Predicting Toronto home prices with Simple and Multiple Linear 
-Regression on 10,272 listings, plus a log-price variant and an 
-interactive Streamlit app.
-
-**Tech:** Python, Pandas, NumPy, Scikit-learn, Matplotlib, OpenPyXL, Streamlit
-
-## Key Results
-
-Test-set results (30% held out):
-
-| Model | MAE | RMSE | R² |
-|---|---|---|---|
-| Mean-price baseline | $330,044 | $559,240 | -0.0016 |
-| Simple Linear Regression | $275,763 | $475,131 | 0.277 |
-| Multiple Linear Regression | $207,567 | $342,593 | 0.624 |
-| Multiple Linear Regression (log price) | $199,281 | $355,431 | 0.60 |
-
-![Model Comparison](results/fig4_model_comparison.png)
-
-![Multiple Linear Regression](results/fig3_mlr_actual_vs_predicted.png)
-
-![Error Analysis](results/fig5_error_by_price_range.png)
-
-## How to Run
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python toronto_housing_regression.py   # analysis, tables, figures
-streamlit run app.py                   # interactive app
-```
-
-The dataset (`Toronto_Housing_Data_Clean_Final.xlsx`) is not 
-included. Place your authorized copy in the project root before 
-running the analysis. The app runs without it, using `app_data.json`.
-
 ## Project Overview
 
 This project compares Simple Linear Regression (SLR) and 
 Multiple Linear Regression (MLR) to predict final residential 
-property prices in Toronto, then tests a log-price version of 
-the multiple regression model and deploys it as a Streamlit app.
+property prices in Toronto.
+
+Developed for IMCS 3010U - Integrated Application Project I 
+at Ontario Tech University.
 
 ## Project Objectives
 
@@ -53,15 +16,12 @@ the multiple regression model and deploys it as a Streamlit app.
 - Compare Simple and Multiple Linear Regression.
 - Evaluate model accuracy and predictive performance.
 - Identify model limitations and sources of prediction errors.
-- Test whether log-transforming price improves accuracy.
-- Provide an interactive app for price estimates.
 
 ## Dataset
 
 The original Toronto housing dataset contains 10,775 listings.
 
-The analysis focuses on four major property types 
-(10,272 listings after cleaning):
+The analysis focuses on four major property types:
 
 - Condo Apartment
 - Condo Townhouse
@@ -90,13 +50,6 @@ Predictors:
 Property type is converted into numerical binary variables 
 using one-hot encoding, with Condo Apt as the reference category.
 
-### Log-Price Multiple Linear Regression
-
-The same multiple regression model trained on log(price), with 
-predictions converted back to dollars. This was tested because 
-the original model underestimates expensive homes and housing 
-prices are right-skewed.
-
 ### Training and Testing
 
 - Training data: 70%
@@ -111,56 +64,53 @@ prices are right-skewed.
 - Root Mean Squared Error (RMSE)
 - R-squared (R²)
 - Adjusted R-squared
-- Median percentage error
-- Share of predictions within 20% of the actual price
 
-## Model Comparison Details
+## Technologies Used
 
-Comparison of the two multiple regression models:
+- Python
+- NumPy
+- Pandas
+- Matplotlib
+- Scikit-learn
+- OpenPyXL
 
-| Measure | Multiple LR | Multiple LR (log price) |
-|---|---|---|
-| Median percentage error | 19.8% | 18.3% |
-| Predictions within 20% of actual | 50.6% | 53.4% |
+## Installation and Setup
 
-The log-price model is more accurate for homes under $1M 
-(MAE down about 15-19%) and slightly better on median and 
-within-20% measures, but it has higher error for homes between 
-$1M and $3M and slightly worse RMSE and R². For homes over $3M, 
-the log-price model's MAE is about 8% lower ($1.71M to $1.58M).
-
-Run the comparison yourself:
+Create a Python virtual environment:
 
 ```bash
-python log_price_model.py
+python3 -m venv .venv
 ```
 
-## Streamlit App
-
-The app estimates a home price from bedrooms, bathrooms, size, 
-parking, and property type, and shows a typical error range, 
-the median price of similar listings, and where the estimate 
-falls among listings of the same type.
-
-The app reads `app_data.json` (model coefficients and summary 
-statistics only, no individual listings), so it runs without 
-the dataset. To regenerate that file after changing the model 
-(requires the dataset):
+Activate the virtual environment on macOS:
 
 ```bash
-python build_app_data.py
+source .venv/bin/activate
 ```
 
-## Project Files
+Install the required dependencies:
 
-- `toronto_housing_regression.py`: main analysis and figures
-- `log_price_model.py`: log-price model comparison
-- `build_app_data.py`: exports model coefficients for the app
-- `app.py`: Streamlit app
-- `app_data.json`: model data used by the app
-- `results/`: tables and figures
+```bash
+python -m pip install -r requirements.txt
+```
 
-## More Visualizations
+## Dataset Setup
+
+Obtain the authorized copy of 
+Toronto_Housing_Data_Clean_Final.xlsx and place it 
+in the root directory alongside the Python script.
+
+## Running the Project
+
+```bash
+python toronto_housing_regression.py
+```
+
+All graphs, model results, regression coefficients, and 
+statistical analysis tables are automatically saved 
+in the results/ directory.
+
+## Visualizations
 
 ### Housing Price Distribution
 
@@ -169,6 +119,18 @@ python build_app_data.py
 ### Simple Linear Regression
 
 ![Simple Linear Regression](results/fig2_slr_fit.png)
+
+### Multiple Linear Regression
+
+![Multiple Linear Regression](results/fig3_mlr_actual_vs_predicted.png)
+
+### Model Performance Comparison
+
+![Model Comparison](results/fig4_model_comparison.png)
+
+### Error Analysis by Price Range
+
+![Error Analysis](results/fig5_error_by_price_range.png)
 
 ### Identical Property Characteristics
 
@@ -180,10 +142,13 @@ Housing prices are influenced by additional factors such as
 neighbourhood, property condition, renovations, and market 
 conditions that are not fully represented in the model.
 
-The models underestimate homes over $3M, which are rare in 
-the data, and the log-price model has higher error for homes 
-between $1M and $3M.
-
-The model is intended for data analysis and general price 
+The model is intended for academic analysis and general price 
 estimation rather than professional property appraisals.
 
+## Academic Information
+
+University: Ontario Tech University
+
+Course: IMCS 3010U - Integrated Application Project I
+
+Semester: Fall 2026

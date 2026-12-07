@@ -1,3 +1,4 @@
+IMCS 3010U - Toronto Housing Price Prediction
 Simple vs. Multiple Linear Regression
 ============================================================
 Property types: Condo Apt, Condo Townhouse, Detached, Semi-Detached

@@ -12,17 +12,11 @@ __pycache__/
 # VS Code settings
 .vscode/
 
-# Jupyter
-.ipynb_checkpoints/
-
-# Environment variables and secrets
+# Environment variables
 .env
-.streamlit/secrets.toml
-
-# Logs
-*.log
 
 # Private dataset and listing-level outputs
 *.xlsx
 results/test_predictions.csv
 results/one_hot_encoding_example.csv
+

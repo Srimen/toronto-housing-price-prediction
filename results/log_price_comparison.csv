@@ -1,3 +1,0 @@
-model,MAE,RMSE,R2,median_pct_error,within_20pct
-Multiple LR,207566.669,342592.7689,0.6241,19.7472,50.6165
-Multiple LR (log price),199281.1859,355430.5755,0.5954,18.3075,53.3744
